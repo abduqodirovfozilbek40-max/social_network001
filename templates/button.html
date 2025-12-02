@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Like / Dislike</title>
+</head>
+<body>
+    <h1>Postlar</h1>
+
+    {% for p in posts %}
+        <h3>{{ p.title }}</h3>
+
+        <form action="/{{ p.id }}/like/" method="POST" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">👍 Like ({{ p.likes }})</button>
+        </form>
+
+        <form action="/{{ p.id }}/dislike/" method="POST" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">👎 Dislike ({{ p.dislikes }})</button>
+        </form>
+
+        <hr>
+    {% endfor %}
+</body>
+</html>
